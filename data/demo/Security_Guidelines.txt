@@ -1,0 +1,14 @@
+# ACME CORPORATION - INFORMATION SECURITY AND DATA PRIVACY POLICY
+
+## 1. Authentication and Access Controls
+- Multi-Factor Authentication (MFA) is strictly mandatory on all company accounts, VPN endpoints, and cloud infrastructure.
+- Passwords must contain a minimum of twelve (12) characters with upper, lower, numeric, and symbol characters.
+- Sharing credentials or API keys across team members or outside communication channels is grounds for immediate disciplinary termination.
+
+## 2. Device Encryption and Storage
+- All company-issued laptops and workstations must have Full Disk Encryption (BitLocker / FileVault) enabled with active MDM enrollment.
+- USB flash drives and unauthorized portable storage devices are prohibited on corporate assets.
+- Customer and company confidential data must never be downloaded to unmanaged personal devices.
+
+## 3. Incident Reporting
+Any suspected security breach, phishing email click, or compromised token must be reported immediately to security@acmecorp.local within one (1) hour of discovery.

@@ -1,0 +1,286 @@
+{
+  "phase": "5.8",
+  "timestamp_utc": "2026-11-23T20:10:08.257208+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "query_length": 32,
+  "settings": {
+    "repeats": 20,
+    "warmups": 3,
+    "concurrency_levels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "ingestion_repeats": 3,
+    "ingestion_bytes": 131072
+  },
+  "model_load_ms": 5743.022,
+  "retrieval": {
+    "dense": {
+      "sample_count": 20,
+      "min_ms": 66.793,
+      "mean_ms": 69.546,
+      "median_ms": 68.306,
+      "p95_ms": 72.298,
+      "max_ms": 81.946,
+      "last_result_count": 4
+    },
+    "full_text": {
+      "sample_count": 20,
+      "min_ms": 3.815,
+      "mean_ms": 6.259,
+      "median_ms": 5.084,
+      "p95_ms": 11.367,
+      "max_ms": 12.307,
+      "last_result_count": 0
+    },
+    "hybrid": {
+      "sample_count": 20,
+      "min_ms": 70.336,
+      "mean_ms": 72.19,
+      "median_ms": 71.924,
+      "p95_ms": 73.209,
+      "max_ms": 76.738,
+      "last_result_count": 4
+    }
+  },
+  "concurrency": {
+    "dense": {
+      "1": {
+        "workers": 1,
+        "requested_operations": 20,
+        "successful_operations": 20,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 1.417,
+        "throughput_ops_per_second": 14.116,
+        "latency": {
+          "sample_count": 20,
+          "min_ms": 67.619,
+          "mean_ms": 70.764,
+          "median_ms": 70.618,
+          "p95_ms": 74.515,
+          "max_ms": 76.751
+        }
+      },
+      "2": {
+        "workers": 2,
+        "requested_operations": 40,
+        "successful_operations": 40,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 2.104,
+        "throughput_ops_per_second": 19.012,
+        "latency": {
+          "sample_count": 40,
+          "min_ms": 91.165,
+          "mean_ms": 105.088,
+          "median_ms": 105.421,
+          "p95_ms": 109.07,
+          "max_ms": 120.669
+        }
+      },
+      "4": {
+        "workers": 4,
+        "requested_operations": 80,
+        "successful_operations": 80,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 3.391,
+        "throughput_ops_per_second": 23.594,
+        "latency": {
+          "sample_count": 80,
+          "min_ms": 107.582,
+          "mean_ms": 166.694,
+          "median_ms": 170.901,
+          "p95_ms": 186.4,
+          "max_ms": 203.093
+        }
+      },
+      "8": {
+        "workers": 8,
+        "requested_operations": 160,
+        "successful_operations": 160,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 6.308,
+        "throughput_ops_per_second": 25.366,
+        "latency": {
+          "sample_count": 160,
+          "min_ms": 244.696,
+          "mean_ms": 310.617,
+          "median_ms": 310.776,
+          "p95_ms": 340.303,
+          "max_ms": 363.247
+        }
+      }
+    },
+    "full_text": {
+      "1": {
+        "workers": 1,
+        "requested_operations": 20,
+        "successful_operations": 20,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 0.13,
+        "throughput_ops_per_second": 154.347,
+        "latency": {
+          "sample_count": 20,
+          "min_ms": 3.908,
+          "mean_ms": 6.408,
+          "median_ms": 5.235,
+          "p95_ms": 8.092,
+          "max_ms": 21.624
+        }
+      },
+      "2": {
+        "workers": 2,
+        "requested_operations": 40,
+        "successful_operations": 40,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 0.116,
+        "throughput_ops_per_second": 344.271,
+        "latency": {
+          "sample_count": 40,
+          "min_ms": 4.583,
+          "mean_ms": 5.723,
+          "median_ms": 5.615,
+          "p95_ms": 6.236,
+          "max_ms": 7.912
+        }
+      },
+      "4": {
+        "workers": 4,
+        "requested_operations": 80,
+        "successful_operations": 80,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 0.215,
+        "throughput_ops_per_second": 371.313,
+        "latency": {
+          "sample_count": 80,
+          "min_ms": 4.68,
+          "mean_ms": 10.534,
+          "median_ms": 10.419,
+          "p95_ms": 12.856,
+          "max_ms": 15.786
+        }
+      },
+      "8": {
+        "workers": 8,
+        "requested_operations": 160,
+        "successful_operations": 160,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 0.467,
+        "throughput_ops_per_second": 342.403,
+        "latency": {
+          "sample_count": 160,
+          "min_ms": 9.299,
+          "mean_ms": 22.651,
+          "median_ms": 21.722,
+          "p95_ms": 30.794,
+          "max_ms": 64.188
+        }
+      }
+    },
+    "hybrid": {
+      "1": {
+        "workers": 1,
+        "requested_operations": 20,
+        "successful_operations": 20,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 1.513,
+        "throughput_ops_per_second": 13.215,
+        "latency": {
+          "sample_count": 20,
+          "min_ms": 71.617,
+          "mean_ms": 75.591,
+          "median_ms": 75.876,
+          "p95_ms": 79.924,
+          "max_ms": 82.238
+        }
+      },
+      "2": {
+        "workers": 2,
+        "requested_operations": 40,
+        "successful_operations": 40,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 2.263,
+        "throughput_ops_per_second": 17.675,
+        "latency": {
+          "sample_count": 40,
+          "min_ms": 105.63,
+          "mean_ms": 113.017,
+          "median_ms": 113.055,
+          "p95_ms": 116.503,
+          "max_ms": 119.51
+        }
+      },
+      "4": {
+        "workers": 4,
+        "requested_operations": 80,
+        "successful_operations": 80,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 3.829,
+        "throughput_ops_per_second": 20.895,
+        "latency": {
+          "sample_count": 80,
+          "min_ms": 181.252,
+          "mean_ms": 191.235,
+          "median_ms": 191.718,
+          "p95_ms": 197.373,
+          "max_ms": 202.076
+        }
+      },
+      "8": {
+        "workers": 8,
+        "requested_operations": 160,
+        "successful_operations": 160,
+        "failed_operations": 0,
+        "error_types": [],
+        "wall_time_seconds": 7.383,
+        "throughput_ops_per_second": 21.67,
+        "latency": {
+          "sample_count": 160,
+          "min_ms": 192.491,
+          "mean_ms": 364.777,
+          "median_ms": 358.42,
+          "p95_ms": 435.033,
+          "max_ms": 530.705
+        }
+      }
+    }
+  },
+  "ingestion": {
+    "sample_count": 3,
+    "min_ms": 1587.286,
+    "mean_ms": 1596.634,
+    "median_ms": 1598.045,
+    "p95_ms": 1604.571,
+    "max_ms": 1604.571,
+    "input_file_size_bytes": 131072,
+    "page_count": 1,
+    "chunk_count": 36,
+    "pipeline_scope": "validation + extraction + chunking + embeddings; database persistence and file storage excluded"
+  },
+  "runtime": {
+    "python_peak_allocated_mb": 121.818,
+    "process_cpu_seconds": 353.859
+  },
+  "notes": [
+    "Synthetic ingestion input; no database writes.",
+    "Existing ready documents used for retrieval.",
+    "Concurrent calls use independent SQLAlchemy sessions.",
+    "Direct service calls exclude HTTP/network overhead.",
+    "Python traced memory is not total process RSS."
+  ]
+}

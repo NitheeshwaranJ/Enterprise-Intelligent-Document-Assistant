@@ -1,0 +1,67 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: eida-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eida
+      POSTGRES_USER: eida_user
+      POSTGRES_PASSWORD: eida_dev_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - eida_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eida_user -d eida"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eida-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://eida_user:eida_dev_password@db:5432/eida
+      APP_ENV: production
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-voNNPmBlxnoNpG5D-vtrQK8ieIQaB9cbwKUccHtbOCHfVIKo0l0naaLh5lscA4Wm}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MAX_OUTPUT_TOKENS: 1500
+    volumes:
+      - eida_uploads_data:/app/data/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: eida-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: http://backend:8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  eida_postgres_data:
+  eida_uploads_data:
